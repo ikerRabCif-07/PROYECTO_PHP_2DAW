@@ -1,0 +1,8 @@
+{
+  "name": "taller/abierto",
+  "description": "Agenda abierta de talleres",
+  "require": {"php": ">=8.1", "ext-gd": "*", "ext-mbstring": "*", "ext-fileinfo": "*", "ext-pdo_mysql": "*", "phpmailer/phpmailer": "^6.9",
+    "ext-ctype": "*"
+  },
+  "autoload": {"psr-4": {"App\\": "app/", "Core\\": "core/", "Database\\": "database/"}}
+}

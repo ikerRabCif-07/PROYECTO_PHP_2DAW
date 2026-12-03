@@ -1,0 +1,4 @@
+Options -Indexes
+DirectoryIndex index.php
+FallbackResource /index.php
+Require all granted

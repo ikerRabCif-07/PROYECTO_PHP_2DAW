@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+return [
+    'dsn' => 'mysql:host=localhost;dbname=taller_abierto_DB;charset=utf8mb4',
+    'user' => 'taller_app',
+    'password' => 'taller_local',
+    'smtp_host' => '127.0.0.1',
+    'smtp_port' => 1025,
+    'from' => 'agenda@taller.test',
+];

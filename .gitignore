@@ -1,0 +1,5 @@
+/.idea/
+/config.php
+/vendor/
+/public/uploads/*
+!/public/uploads/.htaccess
