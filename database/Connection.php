@@ -1,26 +1,23 @@
 <?php
+declare(strict_types=1);
 
-class Connection
+namespace Database;
+
+use PDO;
+
+final class Connection
 {
-    public static function make()
+    public function __construct(private array $config) {}
+
+    private ?PDO $pdo = null;
+
+    public function conectar(): PDO
     {
-        try {
-            $opciones = [
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8",
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_PERSISTENT => true
-            ];
-
-            $connection = new PDO(
-                'mysql:host=localhost;dbname=taller_abierto_DB;charset=utf8',
-                'userTallerAbierto',
-                'iker',
-                $opciones
-            );
-        } catch (PDOException $e) {
-            die($e->getMessage());
-        }
-
-        return $connection;
+        $config = $this->config;
+        return $this->pdo ??= new PDO($config['dsn'], $config['user'], $config['password'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
     }
 }

@@ -1,2 +1,0 @@
-<?php declare(strict_types=1); ?>
-<header class="heading"><p class="eyebrow">Mi espacio</p><h1>Mis talleres</h1></header><a class="button" href="/?vista=formulario">Crear taller</a><div class="table-wrap"><table><thead><tr><th scope="col">Taller</th><th scope="col">Fecha</th><th scope="col">Acciones</th></tr></thead><tbody><tr><td><a class="" href="/?vista=detalle">Laboratorio de tipografía</a></td><td>12 dic 2026</td><td><a class="" href="/?vista=formulario">Editar</a> <button class="secondary" disabled>Eliminar</button></td></tr></tbody></table></div>

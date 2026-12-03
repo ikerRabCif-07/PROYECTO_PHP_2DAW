@@ -1,28 +1,45 @@
 <?php
 declare(strict_types=1);
 
-// Navegación temporal para previsualizar las plantillas antes de conectar el router.
-$views = [
-    'inicio' => ['talleres/inicio', 'Catálogo'],
-    'detalle' => ['talleres/detalle', 'Detalle del taller'],
-    'contacto' => ['talleres/contacto', 'Contacto'],
-    'formulario' => ['talleres/formulario', 'Edición del taller'],
-    'mis-talleres' => ['talleres/mis-talleres', 'Mis talleres'],
-    'inscripciones' => ['inscripciones/mis-inscripciones', 'Mis inscripciones'],
-    'login' => ['auth/login', 'Iniciar sesión'],
-    'registro' => ['auth/registro', 'Registro'],
-    'perfil' => ['perfil/perfil', 'Mi perfil'],
-    'usuarios' => ['usuarios/gestion', 'Gestión de usuarios'],
-    '403' => ['errores/403', 'Acceso restringido'],
-    '404' => ['errores/404', 'Página no encontrada'],
-    '500' => ['errores/500', 'Error del servidor'],
-];
-$key = $_GET['vista'] ?? 'inicio';
-if (!is_string($key) || !isset($views[$key])) {
-    $key = '404';
+use App\Controllers\AuthController;
+use App\Controllers\TallerController;
+use App\Repositories\UsuarioRepository;
+use App\Repositories\CategoriaRepository;
+use App\Repositories\TallerRepository;
+use Core\App;
+
+ini_set('display_errors','0');
+ini_set('log_errors','1');
+require dirname(__DIR__).'/core/functions.php';
+try {
+	require dirname(__DIR__).'/vendor/autoload.php';
+	require dirname(__DIR__).'/app/bootstrap.php';
+
+	session_name('taller_abierto');
+	session_start(['cookie_httponly'=>true,'cookie_samesite'=>'Lax','use_strict_mode'=>true,'cookie_secure'=>isset($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off']);
+
+    $_SESSION['token'] ??= bin2hex(random_bytes(32));
+
+	$usuarios = App::get(UsuarioRepository::class);
+	$user = isset($_SESSION['usuario_id']) ? $usuarios->porId((int)$_SESSION['usuario_id']) : null;
+	$cuenta = new \App\Controllers\CuentaController($user, $usuarios);
+	$auth=new AuthController($usuarios);
+	$taller = new TallerController($user, App::get(TallerRepository::class), App::get(CategoriaRepository::class));
+	$routes=require dirname(__DIR__).'/app/routes.php';
+	(new Core\Router)->dispatch($routes,$user);
+} catch (DomainException $error) {
+	$_SESSION['notice']=$error->getMessage();
+	$path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
+
+	$destino = match ($path) {
+		'/editar' => '/editar?id='.rawurlencode(input('id')),
+		'/eliminar' => '/mis-talleres',
+		'/inscribir' => '/mis-inscripciones',
+		'/login', '/registro', '/crear-taller', '/perfil', '/usuarios' => $path,
+		default => '/'
+	};
+	redirect($destino);
+} catch (Throwable $error) {
+	error_log((string)$error);
+	fail(500);
 }
-if (in_array($key, ['403', '404', '500'], true)) {
-    http_response_code((int) $key);
-}
-[$template, $title] = $views[$key];
-require dirname(__DIR__) . '/app/Views/layout.php';

@@ -1,4 +1,0 @@
-<?php declare(strict_types=1); ?>
-<header class="heading"><p class="eyebrow">Agenda abierta</p><h1>Explora los talleres</h1></header>
-<section aria-label="Filtros de talleres" class="panel"><h2>Filtrar talleres</h2>
-<form class="filters"><input type="hidden" name="vista" value="inicio"><label>Buscar<input type="search" name="q" placeholder="Título o descripción"></label><label>Categoría<select name="categoria"><option>Todas</option><option>Diseño gráfico</option></select></label><label>Desde<input type="date" name="desde" ></label><label>Hasta<input type="date" name="hasta" ></label><button disabled>Buscar</button></form></section><article class="feature"><div aria-hidden="true" class="poster"><span>LAB<br>TIPO</span></div><div><p class="eyebrow">Diseño gráfico</p><h2>Laboratorio de tipografía</h2><p>12 de diciembre de 2026 · Ana Ruiz</p><a class="button" href="/?vista=detalle">Ver taller →</a></div></article>
