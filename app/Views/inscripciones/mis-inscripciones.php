@@ -1,0 +1,2 @@
+<?php declare(strict_types=1); ?>
+<header class="heading"><p class="eyebrow">Mi espacio</p><h1>Mis inscripciones</h1></header><article class="feature"><div aria-hidden="true" class="poster small"><span>LAB<br>TIPO</span></div><div><p class="eyebrow">Diseño gráfico</p><h2>Laboratorio de tipografía</h2><p>12 de diciembre de 2026 · Ana Ruiz</p><a class="button" href="/?vista=detalle">Consultar taller →</a></div></article>
